@@ -1247,7 +1247,7 @@ function renderDetail(sel,idx,pidx){
   const cur=idx.reduce((a,i)=>a+s.v[i],0),prv=pidx?pidx.reduce((a,i)=>a+s.v[i],0):null;
   const g=(prv&&prv>0)?((cur-prv)/prv*100):null;
   const top=Object.keys(s.cats).map(k=>[k,s.cats[k]]).filter(c=>c[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const mx=Math.max.apply(null,s.v.concat([1])),W=480,H=190,pL=20,pR=20,pT=30,pB=28;
+  const mx=Math.max.apply(null,s.v.concat([1])),W=400,H=205,pL=16,pR=16,pT=46,pB=32;
   const X=i=>pL+i*(W-pL-pR)/Math.max(1,NM-1), Y=v=>H-pB-(v/mx)*(H-pT-pB);
   let grid='',area='',d='',ov='';
   for(let g=0;g<=2;g++){const gy=(pT+(H-pB-pT)*g/2).toFixed(1);
@@ -1255,10 +1255,12 @@ function renderDetail(sel,idx,pidx){
   s.v.forEach((v,i)=>{
     const x=X(i),y=Y(v),last=i===NM-1;
     d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
-    ov+='<circle class="dt'+(last?' last':'')+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(last?3.6:2.8)+'"><title>'+esc(M[i])+': '+fmt(v)+'</title></circle>';
-    ov+='<text class="vl'+(last?' last':'')+'" x="'+x.toFixed(1)+'" y="'+Math.max(13,y-10).toFixed(1)+'" text-anchor="middle" font-size="10.5">'+fmtS(v)+'</text>';
-    ov+='<text class="ml'+(last?' last':'')+'" x="'+x.toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" font-size="9">'+M[i].split(' ')[1].slice(0,3)+'</text>';
-    if(i===0||M[i].split(' ')[1]==='January')ov+='<text class="ml" x="'+x.toFixed(1)+'" y="'+(H-2)+'" text-anchor="middle" font-size="8">'+M[i].split(' ')[0]+'</text>';
+    ov+='<circle class="dt'+(last?' last':'')+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(last?4:3.2)+'"><title>'+esc(M[i])+': '+fmt(v)+'</title></circle>';
+    /* values alternate between two rows so neighbours never collide at this size */
+    const ly=Math.max(15,y-(i%2?23:10));
+    ov+='<text class="vl'+(last?' last':'')+'" x="'+x.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="12">'+fmtS(v)+'</text>';
+    ov+='<text class="ml'+(last?' last':'')+'" x="'+x.toFixed(1)+'" y="'+(H-13)+'" text-anchor="middle" font-size="11.5">'+M[i].split(' ')[1].slice(0,3)+'</text>';
+    if(i===0||M[i].split(' ')[1]==='January')ov+='<text class="ml" x="'+x.toFixed(1)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9.5">'+M[i].split(' ')[0]+'</text>';
   });
   area=d+'L'+X(NM-1).toFixed(1)+' '+(H-pB)+'L'+X(0).toFixed(1)+' '+(H-pB)+'Z';
   document.getElementById('detail').innerHTML=
